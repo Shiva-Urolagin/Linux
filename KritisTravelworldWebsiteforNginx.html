@@ -1,390 +1,266 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kriti's Travel World - Home</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kriti's Travel World</title>
 
-    body {
-      background-color: #f8f9fa;
-      color: #333;
-      line-height: 1.6;
-    }
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
-    header {
-      background: linear-gradient(135deg, #0056b3, #007bff);
-      color: white;
-      padding: 1rem 0;
-      text-align: center;
-    }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
 
-    header h1 {
-      font-size: 2.2rem;
-      margin-bottom: 0.3rem;
-    }
+        body {
+            background: #f5f7fa;
+        }
 
-    header p {
-      font-size: 1rem;
-      opacity: 0.9;
-    }
+        /* NAVBAR */
+        header {
+            background: rgba(0,0,0,0.7);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
 
-    nav {
-      background-color: #003d7a;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 50px;
+            color: white;
+        }
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      justify-content: center;
-      padding: 0.8rem 0;
-      margin: 0;
-    }
+        nav h1 {
+            color: #00d4ff;
+        }
 
-    nav li {
-      margin: 0 1rem;
-    }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 1.05rem;
-      padding: 0.5rem 1rem;
-      border-radius: 5px;
-      transition: background 0.3s ease;
-    }
+        nav ul li {
+            margin: 0 15px;
+        }
 
-    nav a:hover,
-    nav a.active {
-      background-color: #0056b3;
-    }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
 
-    .container {
-      max-width: 1200px;
-      margin: 2rem auto;
-      padding: 1rem;
-    }
+        nav ul li a:hover {
+            color: #00d4ff;
+        }
 
-    .page {
-      padding: 1rem;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.05);
-      margin-bottom: 1.5rem;
-      background-color: white;
-    }
+        /* HERO */
+        .hero {
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
 
-    .page h2 {
-      font-size: 1.8rem;
-      color: #003d7a;
-      margin-bottom: 1rem;
-      border-bottom: 2px solid #007bff;
-      padding-bottom: 0.5rem;
-    }
+        .hero h2 {
+            font-size: 50px;
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border-radius: 10px;
+        }
 
-    .page p {
-      margin-bottom: 1rem;
-      font-size: 1.05rem;
-    }
+        section {
+            padding: 80px 50px;
+        }
 
-    .intro-content {
-      text-align: justify;
-    }
+        h2.section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            color: #333;
+        }
 
-    .offer-card {
-      background-color: #fff4cd;
-      border: 1px solid #ffeeba;
-      border-radius: 8px;
-      padding: 1rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
+        /* CARDS */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+            gap: 20px;
+        }
 
-    .offer-card h3 {
-      margin-bottom: 0.5rem;
-      color: #856404;
-    }
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
 
-    .offer-card p {
-      margin-bottom: 0.5rem;
-      font-size: 0.95rem;
-    }
+        .card:hover {
+            transform: translateY(-10px);
+        }
 
-    .package-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
 
-    .package-card {
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+        .card-content {
+            padding: 15px;
+        }
 
-    .package-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-    }
+        .card-content h3 {
+            margin-bottom: 10px;
+        }
 
-    .card-img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-    }
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #00d4ff;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
 
-    .card-body {
-      padding: 1rem;
-    }
+        .btn:hover {
+            background: #009ec3;
+        }
 
-    .card-title {
-      font-size: 1.3rem;
-      margin-bottom: 0.5rem;
-      color: #003d7a;
-    }
+        /* OFFERS */
+        .offers {
+            background: #00d4ff;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
 
-    .card-price {
-      font-weight: bold;
-      color: #007bff;
-      margin-bottom: 0.5rem;
-    }
-
-    .card-days {
-      font-size: 0.9rem;
-      color: #666;
-      margin-bottom: 0.5rem;
-    }
-
-    .card-desc {
-      font-size: 0.95rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .card-btn {
-      display: inline-block;
-      background-color: #007bff;
-      color: white;
-      padding: 0.6rem 1.2rem;
-      border-radius: 5px;
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: background-color 0.3s ease;
-    }
-
-    .card-btn:hover {
-      background-color: #0056b3;
-    }
-
-    .footer {
-      background-color: #003d7a;
-      color: white;
-      text-align: center;
-      padding: 1.5rem 0;
-      margin-top: 2rem;
-      font-size: 0.95rem;
-    }
-
-    .footer p {
-      margin: 0.2rem 0;
-    }
-
-    /* Tabs logic (simple) */
-    .tab-content {
-      display: none;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-  </style>
+        /* FOOTER */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
 </head>
+
 <body>
-  <header>
-    <h1>Kriti's Travel World</h1>
-    <p>Best Travel Experiences in India &amp; Around the World</p>
-  </header>
 
-  <nav>
-    <ul>
-      <li><a href="#introduction" class="active" onclick="showTab('introduction')">Introduction</a></li>
-      <li><a href="#tour-packages" onclick="showTab('tour-packages')">Tour Packages</a></li>
-      <li><a href="#offers" onclick="showTab('offers')">Offers</a></li>
-      <li><a href="#international" onclick="showTab('international')">International Trips</a></li>
-    </ul>
-  </nav>
+<header>
+    <nav>
+        <h1>Kriti's Travel</h1>
+        <ul>
+            <li><a href="#intro">Introduction</a></li>
+            <li><a href="#packages">Tour Packages</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#international">International Trips</a></li>
+        </ul>
+    </nav>
+</header>
 
-  <div class="container">
-    <!-- Introduction tab -->
-    <div id="introduction" class="tab-content active page">
-      <h2>Welcome to Kriti's Travel World</h2>
-      <div class="intro-content">
-        <p>
-          Kriti's Travel World is a full‑service travel agency dedicated to crafting unforgettable journeys across India and abroad.
-          From scenic hill stations and vibrant beaches to spiritual heritage and international getaways, we curate personalized travel packages to suit every budget and schedule.
-        </p>
-        <p>
-          Our team of experienced travel consultants ensures seamless bookings, verified accommodations, and round‑the‑clock assistance so you can focus on enjoying your trip.
-        </p>
-      </div>
-    </div>
+<!-- HERO -->
+<div class="hero">
+    <h2>Explore the World with Kriti's Travel World</h2>
+</div>
 
-    <!-- Tour Packages tab -->
-    <div id="tour-packages" class="tab-content page">
-      <h2>Popular Tour Packages</h2>
-      <p>Explore our hand‑picked packages for India’s most loved destinations.</p>
-
-      <div class="package-grid">
-        <!-- Manali Package -->
-        <div class="package-card">
-          <img src="https://source.unsplash.com/random/600x400/?manali,himachal" alt="Manali" class="card-img" />
-          <div class="card-body">
-            <h3 class="card-title">Manali &amp; Kullu Valley – 5D / 4N</h3>
-            <p class="card-price">₹18,999 per person*</p>
-            <p class="card-days">5 Days / 4 Nights • Himachal Pradesh</p>
-            <p class="card-desc">
-              Enjoy snow‑covered peaks, Solang Valley, Hadimba Temple, and local cafes. Includes stay, transfers, and sightseeing.
-            </p>
-            <a href="#" class="card-btn">Book Now</a>
-          </div>
-        </div>
-
-        <!-- Goa Package -->
-        <div class="package-card">
-          <img src="https://source.unsplash.com/random/600x400/?goa,beach" alt="Goa" class="card-img" />
-          <div class="card-body">
-            <h3 class="card-title">Goa Beach Getaway – 4D / 3N</h3>
-            <p class="card-price">₹12,499 per person*</p>
-            <p class="card-days">4 Days / 3 Nights • Goa</p>
-            <p class="card-desc">
-              Relax on Palolem and Baga beaches, enjoy water sports, and taste authentic Goan cuisine in a budget‑friendly package.
-            </p>
-            <a href="#" class="card-btn">Book Now</a>
-          </div>
-        </div>
-
-        <!-- North & South India Package -->
-        <div class="package-card">
-          <img src="https://source.unsplash.com/random/600x400/?india,temple,monument" alt="North & South India" class="card-img" />
-          <div class="card-body">
-            <h3 class="card-title">North &amp; South India Combo – 10D / 9N</h3>
-            <p class="card-price">₹44,999 per person*</p>
-            <p class="card-days">10 Days / 9 Nights • Delhi, Agra, Rishikesh, Mysuru, Kerala</p>
-            <p class="card-desc">
-              Experience the Taj Mahal, backwaters, spice plantations, and hill stations in one immersive journey across India.
-            </p>
-            <a href="#" class="card-btn">Book Now</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Offers tab -->
-    <div id="offers" class="tab-content page">
-      <h2>Exclusive Offers</h2>
-      <p>Grab amazing discounts and free add‑ons on our packages.</p>
-
-      <div class="offer-card">
-        <h3>Early Bird Discount – 15% Off</h3>
-        <p>
-          Book any domestic package 45 days in advance and get 15% off the total cost. Valid for all banks and direct bank transfers.
-        </p>
-      </div>
-
-      <div class="offer-card">
-        <h3>Family Package – 1 Child Free</h3>
-        <p>
-          Families of 4 or more traveling on Goa or Manali packages get one child (up to 10 years) free with complimentary breakfast and transfers.
-        </p>
-      </div>
-
-      <div class="offer-card">
-        <h3>Weekend Special – 10% Off</h3>
-        <p>
-          Book any weekend getaway package (Friday–Sunday) between April and June and enjoy 10% off plus a surprise welcome gift.
-        </p>
-      </div>
-    </div>
-
-    <!-- International Trips tab -->
-    <div id="international" class="tab-content page">
-      <h2>International Trips</h2>
-      <p>
-        Travel beyond borders with our curated international tour packages. From European capitals to exotic Asian islands, we craft stress‑free journeys.
-      </p>
-
-      <div class="package-grid">
-        <div class="package-card">
-          <img src="https://source.unsplash.com/random/600x400/?switzerland,alps" alt="Switzerland" class="card-img" />
-          <div class="card-body">
-            <h3 class="card-title">Switzerland Alpine Tour – 7D / 6N</h3>
-            <p class="card-price">₹1,19,999 per person*</p>
-            <p class="card-days">7 Days / 6 Nights • Zurich, Interlaken, Lucerne</p>
-            <p class="card-desc">
-              Enjoy scenic train rides, lakes, and snow‑capped mountains on a luxury‑curated European escape.
-            </p>
-            <a href="#" class="card-btn">Enquire Now</a>
-          </div>
-        </div>
-
-        <div class="package-card">
-          <img src="https://source.unsplash.com/random/600x400/?thailand,beach" alt="Thailand" class="card-img" />
-          <div class="card-body">
-            <h3 class="card-title">Thailand Beach &amp; Culture – 6D / 5N</h3>
-            <p class="card-price">₹69,999 per person*</p>
-            <p class="card-days">6 Days / 5 Nights • Bangkok, Pattaya, Phuket</p>
-            <p class="card-desc">
-              Experience vibrant temples, night markets, and beach lounging in Thailand’s most popular destinations.
-            </p>
-            <a href="#" class="card-btn">Enquire Now</a>
-          </div>
-        </div>
-
-        <div class="package-card">
-          <img src="https://source.unsplash.com/random/600x400/?dubai" alt="Dubai" class="card-img" />
-          <div class="card-body">
-            <h3 class="card-title">Dubai Luxury Escape – 5D / 4N</h3>
-            <p class="card-price">₹84,999 per person*</p>
-            <p class="card-days">5 Days / 4 Nights • Dubai</p>
-            <p class="card-desc">
-              Explore Burj Khalifa, Dubai Mall, desert safari, and luxury hotels in this premium city tour.
-            </p>
-            <a href="#" class="card-btn">Enquire Now</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <footer class="footer">
-    <p>Kriti's Travel World © 2026 | All Rights Reserved</p>
-    <p>
-      Phone: +91 XXXXX XXXXX | Email: kritis.travels@example.com
+<!-- INTRO -->
+<section id="intro">
+    <h2 class="section-title">Welcome to Kriti's Travel World</h2>
+    <p style="text-align:center; max-width:800px; margin:auto;">
+        Discover breathtaking destinations, customized tour packages, and unforgettable travel experiences.
+        We specialize in domestic and international trips designed to give you the best memories.
     </p>
-  </footer>
+</section>
 
-  <script>
-    function showTab(tabId) {
-      // Hide all pages
-      document.querySelectorAll(".tab-content").forEach(page => {
-        page.classList.remove("active");
-      });
-      // Show clicked page
-      document.getElementById(tabId).classList.add("active");
-      // Update active link
-      document.querySelectorAll("nav a").forEach(link => {
-        link.classList.remove("active");
-      });
-      event.target.classList.add("active");
-    }
-  </script>
+<!-- TOUR PACKAGES -->
+<section id="packages">
+    <h2 class="section-title">Popular Tour Packages</h2>
+
+    <div class="card-container">
+
+        <!-- Manali -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1605640840605-14ac1855827b">
+            <div class="card-content">
+                <h3>Manali Package</h3>
+                <p>Snow mountains, adventure sports & scenic beauty.</p>
+                <a href="#" class="btn">View Details</a>
+            </div>
+        </div>
+
+        <!-- Goa -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+            <div class="card-content">
+                <h3>Goa Package</h3>
+                <p>Beaches, nightlife & water sports experience.</p>
+                <a href="#" class="btn">View Details</a>
+            </div>
+        </div>
+
+        <!-- North & South India -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1590766940554-634a7ed41450">
+            <div class="card-content">
+                <h3>North & South India</h3>
+                <p>Explore heritage, culture & diverse landscapes.</p>
+                <a href="#" class="btn">View Details</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers" class="offers">
+    <h2>Special Offers</h2>
+    <p>Get up to 30% discount on early bookings!</p>
+</section>
+
+<!-- INTERNATIONAL -->
+<section id="international">
+    <h2 class="section-title">International Trips</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1549887534-1541e9326642">
+            <div class="card-content">
+                <h3>Dubai</h3>
+                <p>Luxury shopping & desert safari.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff">
+            <div class="card-content">
+                <h3>Paris</h3>
+                <p>Romantic city & iconic landmarks.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1505761671935-60b3a7427bad">
+            <div class="card-content">
+                <h3>Thailand</h3>
+                <p>Beaches, nightlife & culture.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Kriti's Travel World | All Rights Reserved</p>
+</footer>
+
 </body>
 </html>
